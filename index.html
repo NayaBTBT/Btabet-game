@@ -6,7 +6,7 @@
   <title>تحدي البتابيت | BTBT ARENA</title>
 
   <meta property="og:title" content="تحدي البتابيت | BTBT ARENA" />
-  <meta property="og:description" content="اختبر معلوماتك عن البتابيت في جولات وأسئلة عشوائية متجددة!" />
+  <meta property="og:description" content="اختر شخصيتك واكتب اسمك واختبر معلوماتك عن البتابيت في جولتين عشوائيتين!" />
   <meta property="og:image" content="cover.png" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -110,11 +110,99 @@
       margin-bottom: 22px;
     }
 
+    .section-block {
+      background: rgba(7, 11, 20, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .name-input {
+      width: 100%;
+      background: var(--bg-card-2);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .name-input:focus {
+      border-color: var(--gold);
+    }
+
+    .characters-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 560px) {
+      .characters-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .char-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 10px;
+      color: var(--text);
+      font-family: 'Cairo', sans-serif;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+
+    .char-btn:hover {
+      background: rgba(255, 184, 0, 0.08);
+      border-color: rgba(255, 184, 0, 0.35);
+    }
+
+    .char-btn.active {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      box-shadow: 0 0 0 1px var(--gold);
+    }
+
+    .char-avatar {
+      font-size: 1.7rem;
+      line-height: 1.1;
+    }
+
+    .char-name {
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    .char-role {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
     .settings-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 14px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     @media (max-width: 560px) {
@@ -186,7 +274,37 @@
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .player-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 14px;
       margin-bottom: 14px;
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+
+    .player-identity {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--gold);
+    }
+
+    .streak-badge {
+      font-size: 0.8rem;
+      color: #fde68a;
+      background: rgba(255, 184, 0, 0.12);
+      padding: 3px 10px;
+      border-radius: 999px;
     }
 
     .pill {
@@ -361,6 +479,13 @@
       padding: 10px 0;
     }
 
+    .result-player {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 8px;
+    }
+
     .rank-badge {
       display: inline-block;
       background: var(--gold-soft);
@@ -409,28 +534,76 @@
       </div>
 
       <h1>تحدي البتابيت</h1>
-      <p class="subtitle">39 سؤال عن البتابيت في 5 جولات — الأسئلة والخيارات تتبدل عشوائياً في كل جولة!</p>
+      <p class="subtitle">اكتب اسمك واختر شخصيتك — 20 سؤالاً جديداً في جولتين عشوائيتين بدون تكرار!</p>
+
+      <div class="section-block">
+        <label for="playerNameInput" class="section-title">1. اكتب اسمك</label>
+        <input
+          id="playerNameInput"
+          type="text"
+          class="name-input"
+          maxlength="24"
+          placeholder="مثال: نايا أو بطل البتابيت"
+        />
+      </div>
+
+      <div class="section-block">
+        <span class="section-title">2. اختر شخصيتك</span>
+        <div id="charactersGrid" class="characters-grid">
+          <button type="button" class="char-btn active" data-avatar="🧢" data-name="المبشتك" data-role="شخصية الكلان">
+            <span class="char-avatar">🧢</span>
+            <span class="char-name">المبشتك</span>
+            <span class="char-role">شخصية الكلان</span>
+          </button>
+
+          <button type="button" class="char-btn" data-avatar="🎙️" data-name="أبو طلي" data-role="قمع ولقطات">
+            <span class="char-avatar">🎙️</span>
+            <span class="char-name">أبو طلي</span>
+            <span class="char-role">قمع ولقطات</span>
+          </button>
+
+          <button type="button" class="char-btn" data-avatar="⚡" data-name="أبو عادل" data-role="كيك وتحديات">
+            <span class="char-avatar">⚡</span>
+            <span class="char-name">أبو عادل</span>
+            <span class="char-role">كيك وتحديات</span>
+          </button>
+
+          <button type="button" class="char-btn" data-avatar="🍽️" data-name="سعود" data-role="MVP باريس">
+            <span class="char-avatar">🍽️</span>
+            <span class="char-name">سعود</span>
+            <span class="char-role">MVP باريس</span>
+          </button>
+
+          <button type="button" class="char-btn" data-avatar="🔥" data-name="أبو زيد" data-role="دخوليات البثوث">
+            <span class="char-avatar">🔥</span>
+            <span class="char-name">أبو زيد</span>
+            <span class="char-role">دخوليات البثوث</span>
+          </button>
+
+          <button type="button" class="char-btn" data-avatar="🎧" data-name="أبو هيب" data-role="تعب وإرهاق">
+            <span class="char-avatar">🎧</span>
+            <span class="char-name">أبو هيب</span>
+            <span class="char-role">تعب وإرهاق</span>
+          </button>
+        </div>
+      </div>
 
       <div class="settings-grid">
         <div class="field">
-          <label for="roundFilter">اختر الجولة</label>
+          <label for="roundFilter">نظام الجولات</label>
           <select id="roundFilter">
-            <option value="all">كل الجولات (39 سؤال)</option>
-            <option value="تاريخ القناة والشهرة">تاريخ القناة والشهرة</option>
-            <option value="الأعضاء">الأعضاء</option>
-            <option value="المقاطع والتحديات">المقاطع والتحديات</option>
-            <option value="البثوث">البثوث</option>
-            <option value="التعاونات والظهور الإعلامي">التعاونات والظهور الإعلامي</option>
+            <option value="all" selected>جولتان عشوائيتان (كل الـ 20 سؤال)</option>
+            <option value="الجولة الأولى">الجولة الأولى (10 أسئلة)</option>
+            <option value="الجولة الثانية">الجولة الثانية (10 أسئلة)</option>
           </select>
         </div>
 
         <div class="field">
-          <label for="countSelect">عدد الأسئلة العشوائية في الجولة</label>
+          <label for="countSelect">عدد الأسئلة في اللعب</label>
           <select id="countSelect">
-            <option value="10" selected>10 أسئلة عشوائية</option>
-            <option value="15">15 سؤال عشوائي</option>
-            <option value="20">20 سؤال عشوائي</option>
-            <option value="all">كل الأسئلة المتاحة</option>
+            <option value="all" selected>كل الأسئلة المحددة (بدون تكرار)</option>
+            <option value="10">10 أسئلة عشوائية</option>
+            <option value="14">14 سؤال عشوائي</option>
           </select>
         </div>
       </div>
@@ -440,8 +613,16 @@
 
     <!-- شاشة اللعب -->
     <section id="quizScreen" class="card hidden">
+      <div class="player-banner">
+        <div class="player-identity">
+          <span id="activeAvatar">🧢</span>
+          <span id="activePlayerText">متحدي البتابيت • شخصية المبشتك</span>
+        </div>
+        <span id="streakBadge" class="streak-badge">سلسلة متتالية: 0</span>
+      </div>
+
       <div class="topbar">
-        <span id="qCounter" class="pill">السؤال 1 / 10</span>
+        <span id="qCounter" class="pill">السؤال 1 / 20</span>
         <span id="scoreBox" class="score-pill">النقاط: 0</span>
         <span id="timerBox" class="timer-pill">الوقت: 15ث</span>
       </div>
@@ -465,14 +646,15 @@
     <!-- شاشة النتيجة -->
     <section id="resultScreen" class="card hidden">
       <div class="result-box">
-        <div class="pill">انتهت الجولة!</div>
+        <div class="pill">انتهى التحدي!</div>
+        <div id="resultPlayer" class="result-player">🧢 متحدي البتابيت</div>
         <div id="rankBadge" class="rank-badge">الرتبة</div>
-        <div id="finalScore" class="score-big">0 / 10</div>
+        <div id="finalScore" class="score-big">0 / 20</div>
         <p id="finalPointsText" class="subtitle" style="margin-bottom: 18px;">مجموع نقاطك: 0</p>
 
-        <button id="playAgainBtn" class="btn btn-gold">العب جولة عشوائية جديدة</button>
+        <button id="playAgainBtn" class="btn btn-gold">العب جولة جديدة بأسئلة غير مكررة</button>
         <button id="copyResultBtn" class="btn btn-ghost">نسخ النتيجة لمشاركتها</button>
-        <button id="homeBtn" class="btn btn-ghost">تغيير إعدادات الجولة</button>
+        <button id="homeBtn" class="btn btn-ghost">تغيير الاسم أو الشخصية أو الجولة</button>
         <div id="copiedMsg" class="copied-msg"></div>
       </div>
     </section>
@@ -480,257 +662,165 @@
 
   <script>
     const QUESTIONS_BANK = [
-      // الجولة الأولى: تاريخ القناة والشهرة
+      // الجولة الأولى (1 - 10)
       {
-        round: "تاريخ القناة والشهرة",
-        q: "كم كان عدد المشتركين في البث الذي أقاموه في ديسمبر 2024؟",
-        options: ["5 آلاف", "10 آلاف", "20 ألف", "50 ألف"],
-        answer: "10 آلاف"
+        id: "q1",
+        round: "الجولة الأولى",
+        q: "مين اشهر متخاذل بالبتابيت ؟",
+        options: ["أبو طلي", "أبو فالح", "السديراويه", "أبو زيد"],
+        answer: "السديراويه"
       },
       {
-        round: "تاريخ القناة والشهرة",
-        q: "وش الفلوق اللي كان موضوعه «انسرقنا»؟",
-        options: ["فلوق إسبانيا", "فلوق الرياض", "فلوق مصر", "فلوق البحرين"],
-        answer: "فلوق مصر"
-      },
-      {
-        round: "تاريخ القناة والشهرة",
-        q: "وش اسم المكان اللي انتقلوا منه إلى مقرهم الجديد؟",
-        options: ["الاستراحة", "المخيم", "الشاليه", "قصر ٦"],
-        answer: "قصر ٦"
-      },
-      {
-        round: "تاريخ القناة والشهرة",
-        q: "وش اسم السلسلة اللي تكهربوا فيها بسبب الكرنج؟",
-        options: ["حوش", "أفضل ذويق", "ڤولت", "لا تشبهني"],
-        answer: "ڤولت"
-      },
-      {
-        round: "تاريخ القناة والشهرة",
-        q: "وش اسم المقطع اللي ظهر فيه الفريق وهم يتكشتون بسيارتين مختلفتين؟",
-        options: ["كشتنا برابتر وهم بأكسنت", "تحدي السيارات", "يوم في البر", "مغامرة الطريق"],
-        answer: "كشتنا برابتر وهم بأكسنت"
-      },
-      {
-        round: "تاريخ القناة والشهرة",
-        q: "وش اسم الدولة اللي كانت موضوع مطالبات بفلوقها الطويل واشتهرت بشكل واسع؟",
-        options: ["فرنسا", "إسبانيا", "تركيا", "اليابان"],
+        id: "q2",
+        round: "الجولة الأولى",
+        q: "وش اسم الدولة اللي كان فلوقها من أكثر الفلوقات اللي طالب الجمهور بنزولها؟",
+        options: ["إيطاليا", "إسبانيا", "فرنسا", "تركيا"],
         answer: "إسبانيا"
       },
       {
-        round: "تاريخ القناة والشهرة",
-        q: "وش المكان اللي أعلنوا عن الانتقال إليه؟",
-        options: ["الاستراحة القديمة", "المخيم", "مقر البتابيت الجديد", "المزرعة"],
-        answer: "مقر البتابيت الجديد"
+        id: "q3",
+        round: "الجولة الأولى",
+        q: "مين اكثر واحد ما يعرف يسولف ؟",
+        options: ["المبشتك", "سعود", "أبو فالح", "أبو زيد"],
+        answer: "أبو فالح"
       },
       {
-        round: "تاريخ القناة والشهرة",
-        q: "كم عدد المشتركين اللي احتفلوا بوصولهم إليه في البث الجماعي؟",
-        options: ["100 ألف", "200 ألف", "400 ألف", "300 ألف"],
-        answer: "400 ألف"
+        id: "q4",
+        round: "الجولة الأولى",
+        q: "مين اكثر واحد يقمع ؟",
+        options: ["ابو زيد", "ابو طلي", "المبشتك", "ابو هيب"],
+        answer: "ابو طلي"
       },
       {
-        round: "تاريخ القناة والشهرة",
-        q: "وش اسم البطولة اللي ظهروا فيها بمقطع عن بصمة نجاحهم؟",
-        options: ["كأس آسيا", "دوري المحترفين", "بطولة العالم للألعاب", "كأس العالم للرياضات الإلكترونية"],
-        answer: "كأس العالم للرياضات الإلكترونية"
-      },
-
-      // الجولة الثانية: الأعضاء
-      {
-        round: "الأعضاء",
-        q: "وش اسم العضو الحقيقي المرتبط بلقب المبشتك؟",
-        options: ["محمد التميمي", "عبدالله التميمي", "سعود", "أبو فالح"],
-        answer: "عبدالله التميمي"
+        id: "q5",
+        round: "الجولة الأولى",
+        q: "مين صاحب افضل كبسه تسمميه ؟",
+        options: ["ابو زيد", "ابو فلييييحه", "المبشتك", "ابو عادل"],
+        answer: "ابو فلييييحه"
       },
       {
-        round: "الأعضاء",
-        q: "وش اسم حساب أبو عادل في كيك؟",
-        options: ["aboo6le", "abozaid8", "azbtbot", "abohaeeb"],
-        answer: "azbtbot"
+        id: "q6",
+        round: "الجولة الأولى",
+        q: "مين ملك دخوليات البثوث ؟",
+        options: ["المبشتك", "سعود", "ابو فالح", "ابو زيد"],
+        answer: "ابو زيد"
       },
       {
-        round: "الأعضاء",
-        q: "أي عضو خُصصت له حلقة من سلسلة أفضل عزيمة في سبتمبر 2026؟",
-        options: ["أبو طلي", "أبو زيد", "أبو فالح", "سعود"],
+        id: "q7",
+        round: "الجولة الأولى",
+        q: "مين MVP فلوق باريس ؟",
+        options: ["سعود", "المبشتك", "ابو طلي", "ابو فالح"],
         answer: "سعود"
       },
       {
-        round: "الأعضاء",
-        q: "أي عضو خُصصت له حلقة 100 سؤال المنشورة في أغسطس 2026؟",
-        options: ["أبو طلي", "أبو عادل", "أبو هيب", "المبشتك"],
-        answer: "أبو طلي"
+        id: "q8",
+        round: "الجولة الأولى",
+        q: "كم حلقه نزلت بسلسله افضل عزيمه ؟",
+        options: ["٣ حلقات", "٧ حلقات", "حلقتين", "٦ حلقات"],
+        answer: "٧ حلقات"
+      },
+      {
+        id: "q9",
+        round: "الجولة الأولى",
+        q: "مين آخر عضو خصصت له سلسله افضل عزيمه ؟",
+        options: ["ابو طلي", "ابو هيب", "ابو عادل", "سعود"],
+        answer: "سعود"
+      },
+      {
+        id: "q10",
+        round: "الجولة الأولى",
+        q: "وش اسم المكان الي انتقلوا منه لمقر جديد ؟",
+        options: ["بيت", "استراحه", "قصر ٦", "مخيم"],
+        answer: "قصر ٦"
       },
 
-      // الجولة الثالثة: المقاطع والتحديات
+      // الجولة الثانية (11 - 20)
       {
-        round: "المقاطع والتحديات",
-        q: "وش الفريق اللي واجه البتابيت في تحدي الطبخة المتتابعة؟",
-        options: ["بيكس", "BKF", "أو جي", "فالكونز"],
+        id: "q11",
+        round: "الجولة الثانية",
+        q: "مين أقوى يوتيوبر صاعد ؟",
+        options: ["أبو طلي", "أبو فالح", "أبو عادل", "المبشتك"],
+        answer: "أبو فالح"
+      },
+      {
+        id: "q12",
+        round: "الجولة الثانية",
+        q: "وش الشيء اللي ما كان مسموح للفريق يستخدمه في تحدي الوصول للحوطة؟",
+        options: ["الجوال", "السيارة", "الخريطة", "الفلوس"],
+        answer: "الخريطة"
+      },
+      {
+        id: "q13",
+        round: "الجولة الثانية",
+        q: "وش كان السؤال الأساسي في فلوق باريس عن الفن؟",
+        options: ["هل باريس أرخص مدينة؟", "هل باريس فعلًا عاصمة الفن؟", "هل باريس أفضل مدينة للأكل؟", "هل باريس أجمل مدينة؟"],
+        answer: "هل باريس فعلًا عاصمة الفن؟"
+      },
+      {
+        id: "q14",
+        round: "الجولة الثانية",
+        q: "الفريق اللي ظهر مع البتابيت في تحدي الطبخة المتتابعة المنشور في 2026؟",
+        options: ["فالكونز", "BKF", "بيكس", "Inspire Team"],
         answer: "BKF"
       },
       {
-        round: "المقاطع والتحديات",
-        q: "وش اسم الكلان اللي شاركوا معه أبو طلي وأبو زيد في تحدي لا تشبهني؟",
-        options: ["BKF", "أو جي", "بيكس", "Inspire Team"],
-        answer: "بيكس"
+        id: "q15",
+        round: "الجولة الثانية",
+        q: "مين أخذ جائه افضل جمهور بـccl ؟",
+        options: ["فالكونز", "بيكس", "باور", "بتبت"],
+        answer: "بتبت"
       },
       {
-        round: "المقاطع والتحديات",
-        q: "وش اسم الشخصين اللي شاركوا البتابيت في سلسلة حوش؟",
-        options: ["أبو عادل وسعود", "أبو فالح وأبو زيد", "المبشتك وأبو هيب", "صهيب وخشب"],
-        answer: "صهيب وخشب"
+        id: "q16",
+        round: "الجولة الثانية",
+        q: "وش اول فلوق سفره نزل بالقناه البتابيت ؟",
+        options: ["فلوق مصر", "فلوق إسبانيا", "فلوق باريس", "مفتاح القناه"],
+        answer: "فلوق مصر"
       },
       {
-        round: "المقاطع والتحديات",
-        q: "وش اسم الكلان اللي شاركهم في مقطع المافيا؟",
-        options: ["بيكس", "BKF", "أو جي", "فالكونز"],
-        answer: "أو جي"
+        id: "q17",
+        round: "الجولة الثانية",
+        q: "كم اعلى مشتركين البتابيت حاليا ؟",
+        options: ["300k", "67k", "400k", "200k"],
+        answer: "400k"
       },
       {
-        round: "المقاطع والتحديات",
-        q: "وش اسم السلسلة اللي كل شخص يكمل فيها طبخة الشخص اللي قبله؟",
-        options: ["أفضل عزيمة", "الطبخة المتتابعة", "أفضل ذويق", "حوش"],
-        answer: "الطبخة المتتابعة"
+        id: "q18",
+        round: "الجولة الثانية",
+        q: "من هم تعب وإرهاق ؟",
+        options: ["ابو عادل وابو طلي", "ابو زيد وابو هيب", "ابو فالح والمبتشك", "سعود وابو عادل"],
+        answer: "ابو زيد وابو هيب"
       },
       {
-        round: "المقاطع والتحديات",
-        q: "وش اسم السلسلة اللي يتنافس فيها الأعضاء على تقديم أفضل ضيافة؟",
-        options: ["حوش", "ڤولت", "لا تشبهني", "أفضل عزيمة"],
-        answer: "أفضل عزيمة"
+        id: "q19",
+        round: "الجولة الثانية",
+        q: "وش كان سبب خساره ابو زيد وابو هيب بالمفتاح القناه جزء الاول ؟",
+        options: ["ننح", "النسيان", "النوم", "صارت مشكله (بعيد الشر)"],
+        answer: "ننح"
       },
       {
-        round: "المقاطع والتحديات",
-        q: "كم حلقة ظهرت في قائمة تشغيل أفضل عزيمة؟",
-        options: ["5 حلقات", "6 حلقات", "10 حلقات", "7 حلقات"],
-        answer: "7 حلقات"
-      },
-      {
-        round: "المقاطع والتحديات",
-        q: "وش اسم السلسلة اللي تتعلق بتذوق المنتجات؟",
-        options: ["الطبخة المتتابعة", "حوش", "أفضل ذويق", "أفضل عزيمة"],
-        answer: "أفضل ذويق"
-      },
-      {
-        round: "المقاطع والتحديات",
-        q: "وش اسم السلسلة اللي فيها يتنافسون على جمع أكبر ثروة؟",
-        options: ["لا تشبهني", "ڤولت", "أفضل ذويق", "حوش"],
-        answer: "حوش"
-      },
-
-      // الجولة الرابعة: البثوث
-      {
-        round: "البثوث",
-        q: "وش اسم اللعبة اللي جربوها لأول مرة في بث جماعي؟",
-        options: ["ماينكرافت", "روبلوكس", "فورتنايت", "ماريو بارتي"],
-        answer: "روبلوكس"
-      },
-      {
-        round: "البثوث",
-        q: "وش اسم اللعبة اللي لعبوها في أحد بثوث رمضان؟",
-        options: ["روبلوكس", "تحداني 2", "ماريو بارتي", "فورتنايت"],
-        answer: "ماريو بارتي"
-      },
-      {
-        round: "البثوث",
-        q: "وش اسم اللعبة اللي لعبوها في بث رمضان مع ضيف؟",
-        options: ["ماريو بارتي", "روبلوكس", "ماينكرافت", "تحداني 2"],
-        answer: "تحداني 2"
-      },
-      {
-        round: "البثوث",
-        q: "كم استمر بث استراحة البتابيت مع المدير محمد تقريباً؟",
-        options: ["ساعتين", "3 ساعات و23 دقيقة", "4 ساعات", "5 ساعات"],
-        answer: "3 ساعات و23 دقيقة"
-      },
-      {
-        round: "البثوث",
-        q: "وش المناسبة اللي أقاموا لها بثاً خاصاً في ديسمبر 2024؟",
-        options: ["افتتاح المقر", "الوصول إلى 10 آلاف مشترك", "مرور سنة على القناة", "وصولهم إلى 50 ألف مشترك"],
-        answer: "الوصول إلى 10 آلاف مشترك"
-      },
-      {
-        round: "البثوث",
-        q: "وش اسم البث اللي جمعهم في رمضان وتضمن سوالف ولعبة؟",
-        options: ["بث التحديات", "بث الاستراحة", "بث البتابيت رمضان", "بث الذكريات"],
-        answer: "بث البتابيت رمضان"
-      },
-      {
-        round: "البثوث",
-        q: "وين كانت تُقام البثوث الجماعية المعلنة في جدول رمضان؟",
-        options: ["حسابات الأعضاء في كيك", "حساب أبو عادل", "إنستغرام", "قناة البتابيت في يوتيوب"],
-        answer: "قناة البتابيت في يوتيوب"
-      },
-      {
-        round: "البثوث",
-        q: "وين كانت تُقام البثوث الفردية حسب جدول رمضان؟",
-        options: ["قناة البتابيت", "حسابات الأعضاء في كيك", "حساب أبو عادل فقط", "يوتيوب"],
-        answer: "حسابات الأعضاء في كيك"
-      },
-      {
-        round: "البثوث",
-        q: "وين كان بث المبشتك والريس وابو عادل سوا؟",
-        options: ["قناة البتابيت", "حساب المبشتك", "حساب أبو عادل", "حساب أبو طلي"],
-        answer: "حساب أبو عادل"
-      },
-
-      // الجولة الخامسة: التعاونات والظهور الإعلامي
-      {
-        round: "التعاونات والظهور الإعلامي",
-        q: "وش اسم البودكاست اللي ظهروا فيه مع جام ستديو؟",
-        options: ["جناية", "الملز", "يصير خير", "سما نيوز"],
-        answer: "يصير خير"
-      },
-      {
-        round: "التعاونات والظهور الإعلامي",
-        q: "وش اسم البودكاست اللي استضافهم للحديث عن تحقيق؟",
-        options: ["يصير خير", "جناية", "الملز", "سما نيوز"],
-        answer: "جناية"
-      },
-      {
-        round: "التعاونات والظهور الإعلامي",
-        q: "وش اسم البودكاست اللي ظهر فيه محمد التميمي وأبو وهيب؟",
-        options: ["جناية", "يصير خير", "الملز", "سما نيوز"],
-        answer: "الملز"
-      },
-      {
-        round: "التعاونات والظهور الإعلامي",
-        q: "وش اسم البرنامج الإعلامي اللي استضافهم في كواليس؟",
-        options: ["جناية", "الملز", "يصير خير", "سما نيوز"],
-        answer: "سما نيوز"
-      },
-      {
-        round: "التعاونات والظهور الإعلامي",
-        q: "وش اسم الفريق اللي أعلنوا عن تعاونهم معه على قناة أبو السعد؟",
-        options: ["BKF", "بيكس", "فالكونز", "أو جي"],
-        answer: "فالكونز"
-      },
-      {
-        round: "التعاونات والظهور الإعلامي",
-        q: "وش اسم الشخص اللي استضاف أبو زيد وأبو هيب في تحدي الطبخ بدون حواس؟",
-        options: ["نواف", "صالح القرني", "سام صامل", "صهيب"],
-        answer: "صالح القرني"
-      },
-      {
-        round: "التعاونات والظهور الإعلامي",
-        q: "وش اسم الفريق اللي شاركهم في تحدي الأكل السعودي ضد الأمريكي؟",
-        options: ["فالكونز", "BKF", "بيكس", "Inspire Team"],
-        answer: "Inspire Team"
-      },
-      {
-        round: "التعاونات والظهور الإعلامي",
-        q: "وش اسم البودكاست اللي كان موضوعه تحقيق خارج عن النص؟",
-        options: ["الملز", "يصير خير", "سما نيوز", "جناية"],
-        answer: "جناية"
+        id: "q20",
+        round: "الجولة الثانية",
+        q: "من اشهر حيوان بالبتابيت ؟",
+        options: ["قطوه", "زكريا", "العنكبوت", "التمساح"],
+        answer: "زكريا"
       }
     ];
 
     const LETTERS = ["أ", "ب", "ج", "د"];
     const TIME_PER_Q = 15;
 
+    let selectedCharacter = {
+      avatar: "🧢",
+      name: "المبشتك"
+    };
+    let playerName = "متحدي البتابيت";
+
+    let usedQuestionIds = new Set();
     let sessionQuestions = [];
     let currentIndex = 0;
     let correctCount = 0;
+    let streak = 0;
     let points = 0;
     let timeLeft = TIME_PER_Q;
     let timerId = null;
@@ -740,10 +830,15 @@
     const quizScreen = document.getElementById("quizScreen");
     const resultScreen = document.getElementById("resultScreen");
 
+    const playerNameInput = document.getElementById("playerNameInput");
+    const charButtons = document.querySelectorAll(".char-btn");
     const roundFilter = document.getElementById("roundFilter");
     const countSelect = document.getElementById("countSelect");
     const startBtn = document.getElementById("startBtn");
 
+    const activeAvatar = document.getElementById("activeAvatar");
+    const activePlayerText = document.getElementById("activePlayerText");
+    const streakBadge = document.getElementById("streakBadge");
     const qCounter = document.getElementById("qCounter");
     const scoreBox = document.getElementById("scoreBox");
     const timerBox = document.getElementById("timerBox");
@@ -755,6 +850,7 @@
     const nextWrap = document.getElementById("nextWrap");
     const nextBtn = document.getElementById("nextBtn");
 
+    const resultPlayer = document.getElementById("resultPlayer");
     const rankBadge = document.getElementById("rankBadge");
     const finalScore = document.getElementById("finalScore");
     const finalPointsText = document.getElementById("finalPointsText");
@@ -762,6 +858,17 @@
     const copyResultBtn = document.getElementById("copyResultBtn");
     const homeBtn = document.getElementById("homeBtn");
     const copiedMsg = document.getElementById("copiedMsg");
+
+    charButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        charButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedCharacter = {
+          avatar: btn.dataset.avatar,
+          name: btn.dataset.name
+        };
+      });
+    });
 
     function shuffleArray(arr) {
       const copy = [...arr];
@@ -772,26 +879,64 @@
       return copy;
     }
 
+    function pickNonRepeatingQuestions(pool, desiredCount) {
+      let fresh = pool.filter(item => !usedQuestionIds.has(item.id));
+
+      // إذا استُنفدت كل الأسئلة المتاحة في هذا النطاق، نبدأ دورة جديدة بدون تكرار داخل نفس الجولة
+      if (fresh.length === 0) {
+        pool.forEach(item => usedQuestionIds.delete(item.id));
+        fresh = [...pool];
+      }
+
+      const shuffledFresh = shuffleArray(fresh);
+      let chosen = shuffledFresh.slice(0, Math.min(desiredCount, shuffledFresh.length));
+
+      // إذا طلب عدد أكبر من المتبقي غير المستخدم، نكمل من بقية النطاق دون تكرار داخل نفس الجلسة
+      if (chosen.length < desiredCount) {
+        const chosenIds = new Set(chosen.map(item => item.id));
+        const remainder = shuffleArray(pool.filter(item => !chosenIds.has(item.id)));
+        chosen = chosen.concat(remainder.slice(0, desiredCount - chosen.length));
+      }
+
+      chosen.forEach(item => usedQuestionIds.add(item.id));
+
+      return chosen.map((item, idx) => {
+        const displayRound = roundFilter.value === "all"
+          ? (idx < Math.ceil(chosen.length / 2) ? "الجولة الأولى (عشوائية)" : "الجولة الثانية (عشوائية)")
+          : item.round;
+
+        return {
+          ...item,
+          displayRound,
+          shuffledOptions: shuffleArray(item.options)
+        };
+      });
+    }
+
     function startSession() {
+      const enteredName = playerNameInput.value.trim();
+      playerName = enteredName || "متحدي البتابيت";
+
+      activeAvatar.textContent = selectedCharacter.avatar;
+      activePlayerText.textContent = `${playerName} • شخصية ${selectedCharacter.name}`;
+
       const selectedRound = roundFilter.value;
       const pool = selectedRound === "all"
         ? QUESTIONS_BANK
         : QUESTIONS_BANK.filter(item => item.round === selectedRound);
 
-      const shuffledPool = shuffleArray(pool);
       const requestedCount = countSelect.value === "all"
-        ? shuffledPool.length
-        : Math.min(Number(countSelect.value), shuffledPool.length);
+        ? pool.length
+        : Math.min(Number(countSelect.value), pool.length);
 
-      sessionQuestions = shuffledPool.slice(0, requestedCount).map(item => ({
-        ...item,
-        shuffledOptions: shuffleArray(item.options)
-      }));
+      sessionQuestions = pickNonRepeatingQuestions(pool, requestedCount);
 
       currentIndex = 0;
       correctCount = 0;
+      streak = 0;
       points = 0;
       copiedMsg.textContent = "";
+      streakBadge.textContent = "سلسلة متتالية: 0";
 
       startScreen.classList.add("hidden");
       resultScreen.classList.add("hidden");
@@ -832,7 +977,7 @@
       qCounter.textContent = `السؤال ${currentIndex + 1} / ${total}`;
       scoreBox.textContent = `النقاط: ${points}`;
       progressFill.style.width = `${(currentIndex / total) * 100}%`;
-      roundTag.textContent = `الجولة: ${item.round}`;
+      roundTag.textContent = item.displayRound;
       questionText.textContent = item.q;
       nextBtn.textContent = currentIndex === total - 1 ? "عرض النتيجة" : "السؤال التالي";
 
@@ -875,15 +1020,20 @@
       if (isCorrect) {
         clickedBtn.classList.add("correct");
         correctCount++;
-        const earned = 100 + timeLeft * 10;
+        streak++;
+        const streakBonus = streak > 1 ? (streak - 1) * 25 : 0;
+        const earned = 100 + timeLeft * 10 + streakBonus;
         points += earned;
         scoreBox.textContent = `النقاط: ${points}`;
-        feedbackBox.textContent = `كفو! إجابة صحيحة (+${earned} نقطة)`;
+        streakBadge.textContent = `سلسلة متتالية: ${streak}`;
+        feedbackBox.textContent = `كفو ${playerName}! إجابة صحيحة (+${earned} نقطة)`;
         feedbackBox.className = "feedback ok show";
       } else {
         clickedBtn.classList.add("wrong");
+        streak = 0;
+        streakBadge.textContent = "سلسلة متتالية: 0";
         highlightCorrect(item.answer);
-        feedbackBox.textContent = `راحت عليك! الإجابة الصحيحة هي: ${item.answer}`;
+        feedbackBox.textContent = `راحت عليك ${playerName}! الإجابة الصحيحة هي: ${item.answer}`;
         feedbackBox.className = "feedback bad show";
       }
 
@@ -894,6 +1044,8 @@
       if (answered) return;
       answered = true;
       lockOptions();
+      streak = 0;
+      streakBadge.textContent = "سلسلة متتالية: 0";
 
       const item = sessionQuestions[currentIndex];
       highlightCorrect(item.answer);
@@ -916,6 +1068,7 @@
       else if (ratio >= 0.7) rank = "بطل البتابيت";
       else if (ratio >= 0.45) rank = "متابع مميز";
 
+      resultPlayer.textContent = `${selectedCharacter.avatar} ${playerName} (شخصية ${selectedCharacter.name})`;
       rankBadge.textContent = `الرتبة: ${rank}`;
       finalScore.textContent = `${correctCount} / ${total}`;
       finalPointsText.textContent = `مجموع نقاطك: ${points} نقطة`;
@@ -941,7 +1094,7 @@
     });
 
     copyResultBtn.addEventListener("click", async () => {
-      const summaryText = `جبت ${finalScore.textContent} (${finalPointsText.textContent}) في تحدي البتابيت — ${rankBadge.textContent}!`;
+      const summaryText = `أنا ${playerName} (${selectedCharacter.avatar} ${selectedCharacter.name}) جبت ${finalScore.textContent} (${finalPointsText.textContent}) في تحدي البتابيت — ${rankBadge.textContent}!`;
       try {
         await navigator.clipboard.writeText(summaryText);
         copiedMsg.textContent = "تم نسخ النتيجة! تقدر تلصقها وتشاركها الحين.";
