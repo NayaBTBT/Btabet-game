@@ -568,6 +568,12 @@
             <span class="char-role">كيك وتحديات</span>
           </button>
 
+          <button type="button" class="char-btn" data-avatar="🌟" data-name="أبو فالح" data-role="يوتيوبر صاعد">
+            <span class="char-avatar">🌟</span>
+            <span class="char-name">أبو فالح</span>
+            <span class="char-role">يوتيوبر صاعد</span>
+          </button>
+
           <button type="button" class="char-btn" data-avatar="🍽️" data-name="سعود" data-role="MVP باريس">
             <span class="char-avatar">🍽️</span>
             <span class="char-name">سعود</span>
@@ -882,7 +888,6 @@
     function pickNonRepeatingQuestions(pool, desiredCount) {
       let fresh = pool.filter(item => !usedQuestionIds.has(item.id));
 
-      // إذا استُنفدت كل الأسئلة المتاحة في هذا النطاق، نبدأ دورة جديدة بدون تكرار داخل نفس الجولة
       if (fresh.length === 0) {
         pool.forEach(item => usedQuestionIds.delete(item.id));
         fresh = [...pool];
@@ -891,7 +896,6 @@
       const shuffledFresh = shuffleArray(fresh);
       let chosen = shuffledFresh.slice(0, Math.min(desiredCount, shuffledFresh.length));
 
-      // إذا طلب عدد أكبر من المتبقي غير المستخدم، نكمل من بقية النطاق دون تكرار داخل نفس الجلسة
       if (chosen.length < desiredCount) {
         const chosenIds = new Set(chosen.map(item => item.id));
         const remainder = shuffleArray(pool.filter(item => !chosenIds.has(item.id)));
