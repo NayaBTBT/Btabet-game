@@ -1,0 +1,831 @@
+<!DOCTYPE html>  
+<html lang="ar" dir="rtl">  
+<head>  
+  <meta charset="UTF-8" />  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />  
+  <title>BTBT Challenge | تحدي البتابيت</title>  
+  
+  <!-- إعدادات بطاقة معاينة الرابط (استبدل https://رابط-موقعك برابط موقعك بعد الرفع) -->  
+  <meta property="og:type" content="website" />  
+  <meta property="og:title" content="BTBT Challenge | تحدي البتابيت" />  
+  <meta property="og:description" content="لعبة جماعية سريعة للبتابيت — ادخل باسمك واختر شخصيتك." />  
+  <meta property="og:image" content="https://رابط-موقعك/cover.png" />  
+  <meta name="twitter:card" content="summary_large_image" />  
+  <meta name="twitter:title" content="BTBT Challenge | تحدي البتابيت" />  
+  <meta name="twitter:image" content="https://رابط-موقعك/cover.png" />  
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />  
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />  
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet" />  
+  
+  <style>  
+    :root {  
+      --bg-dark: #0b1220;  
+      --bg-card: #121c31;  
+      --bg-soft: #1a2742;  
+      --gold: #f5b727;  
+      --gold-dark: #d8960c;  
+      --blue: #2563eb;  
+      --text: #f8fafc;  
+      --muted: #94a3b8;  
+      --success: #22c55e;  
+      --danger: #ef4444;  
+      --border: rgba(255, 255, 255, 0.1);  
+    }  
+  
+    * {  
+      box-sizing: border-box;  
+      font-family: 'Cairo', sans-serif;  
+    }  
+  
+    body {  
+      margin: 0;  
+      min-height: 100vh;  
+      background: radial-gradient(circle at top, #172544 0%, var(--bg-dark) 65%);  
+      color: var(--text);  
+      padding: 20px;  
+    }  
+  
+    .container {  
+      max-width: 960px;  
+      margin: 0 auto;  
+    }  
+  
+    .topbar {  
+      display: flex;  
+      align-items: center;  
+      justify-content: space-between;  
+      gap: 12px;  
+      margin-bottom: 20px;  
+      flex-wrap: wrap;  
+    }  
+  
+    .brand {  
+      display: flex;  
+      align-items: center;  
+      gap: 12px;  
+    }  
+  
+    .brand-title {  
+      font-size: 1.25rem;  
+      font-weight: 900;  
+      color: var(--gold);  
+      line-height: 1.2;  
+    }  
+  
+    .brand-sub {  
+      font-size: 0.85rem;  
+      color: var(--muted);  
+    }  
+  
+    .btn {  
+      border: none;  
+      border-radius: 12px;  
+      padding: 10px 18px;  
+      font-size: 0.95rem;  
+      font-weight: 800;  
+      cursor: pointer;  
+      transition: transform 0.12s ease, opacity 0.2s ease, background 0.2s ease;  
+    }  
+  
+    .btn:active {  
+      transform: scale(0.97);  
+    }  
+  
+    .btn-gold {  
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));  
+      color: #0b1220;  
+    }  
+  
+    .btn-blue {  
+      background: var(--blue);  
+      color: #fff;  
+    }  
+  
+    .btn-dark {  
+      background: var(--bg-soft);  
+      color: var(--text);  
+      border: 1px solid var(--border);  
+    }  
+  
+    .btn-danger {  
+      background: rgba(239, 68, 68, 0.16);  
+      color: #fca5a5;  
+      border: 1px solid rgba(239, 68, 68, 0.35);  
+    }  
+  
+    .card {  
+      background: rgba(18, 28, 49, 0.92);  
+      border: 1px solid var(--border);  
+      border-radius: 22px;  
+      padding: 24px;  
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);  
+      margin-bottom: 18px;  
+    }  
+  
+    h1, h2, h3 {  
+      margin-top: 0;  
+    }  
+  
+    .input, .select {  
+      width: 100%;  
+      padding: 12px 14px;  
+      border-radius: 12px;  
+      border: 1px solid var(--border);  
+      background: var(--bg-dark);  
+      color: var(--text);  
+      font-size: 1rem;  
+      margin-bottom: 12px;  
+    }  
+  
+    .avatars-grid {  
+      display: grid;  
+      grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));  
+      gap: 10px;  
+      margin: 14px 0 20px;  
+    }  
+  
+    .avatar-option {  
+      background: var(--bg-soft);  
+      border: 2px solid transparent;  
+      border-radius: 16px;  
+      padding: 10px 6px;  
+      text-align: center;  
+      cursor: pointer;  
+      transition: all 0.15s ease;  
+    }  
+  
+    .avatar-option.selected {  
+      border-color: var(--gold);  
+      background: rgba(245, 183, 39, 0.14);  
+      transform: translateY(-2px);  
+    }  
+  
+    .avatar-name {  
+      font-size: 0.78rem;  
+      font-weight: 700;  
+      margin-top: 4px;  
+      color: var(--text);  
+    }  
+  
+    .game-meta {  
+      display: flex;  
+      justify-content: space-between;  
+      align-items: center;  
+      gap: 10px;  
+      flex-wrap: wrap;  
+      margin-bottom: 16px;  
+    }  
+  
+    .pill {  
+      background: var(--bg-soft);  
+      border: 1px solid var(--border);  
+      padding: 6px 14px;  
+      border-radius: 999px;  
+      font-weight: 800;  
+      font-size: 0.9rem;  
+    }  
+  
+    .pill-gold {  
+      color: var(--gold);  
+      border-color: rgba(245, 183, 39, 0.4);  
+    }  
+  
+    .question-box {  
+      font-size: 1.35rem;  
+      font-weight: 900;  
+      margin-bottom: 18px;  
+      line-height: 1.5;  
+    }  
+  
+    .options-grid {  
+      display: grid;  
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));  
+      gap: 12px;  
+    }  
+  
+    .option-btn {  
+      background: var(--bg-soft);  
+      color: var(--text);  
+      border: 2px solid var(--border);  
+      border-radius: 16px;  
+      padding: 16px;  
+      font-size: 1.05rem;  
+      font-weight: 800;  
+      cursor: pointer;  
+      text-align: right;  
+      transition: all 0.15s ease;  
+    }  
+  
+    .option-btn:hover:not(:disabled) {  
+      border-color: var(--gold);  
+    }  
+  
+    .option-btn.correct {  
+      background: rgba(34, 197, 94, 0.22);  
+      border-color: var(--success);  
+      color: #dcfce7;  
+    }  
+  
+    .option-btn.wrong {  
+      background: rgba(239, 68, 68, 0.22);  
+      border-color: var(--danger);  
+      color: #fee2e2;  
+    }  
+  
+    .feedback {  
+      margin-top: 16px;  
+      padding: 12px 16px;  
+      border-radius: 14px;  
+      font-weight: 800;  
+      background: var(--bg-soft);  
+      min-height: 46px;  
+      display: flex;  
+      align-items: center;  
+    }  
+  
+    .leaderboard-row {  
+      display: flex;  
+      align-items: center;  
+      justify-content: space-between;  
+      padding: 10px 14px;  
+      border-radius: 14px;  
+      background: var(--bg-soft);  
+      margin-bottom: 8px;  
+    }  
+  
+    .leaderboard-left {  
+      display: flex;  
+      align-items: center;  
+      gap: 10px;  
+      font-weight: 800;  
+    }  
+  
+    .admin-q-item {  
+      background: var(--bg-soft);  
+      border: 1px solid var(--border);  
+      border-radius: 14px;  
+      padding: 12px;  
+      margin-bottom: 10px;  
+      display: flex;  
+      justify-content: space-between;  
+      align-items: center;  
+      gap: 10px;  
+      flex-wrap: wrap;  
+    }  
+  
+    .hidden {  
+      display: none !important;  
+    }  
+  </style>  
+</head>  
+<body>  
+  <div class="container">  
+    <div class="topbar">  
+      <div class="brand">  
+        <div id="headerLogo"></div>  
+        <div>  
+          <div class="brand-title">تحدي البتابيت</div>  
+          <div class="brand-sub">BTBT Challenge</div>  
+        </div>  
+      </div>  
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">  
+        <button class="btn btn-dark" onclick="showScreen('homeScreen')">الرئيسية</button>  
+        <button class="btn btn-dark" onclick="openAdminModal()">لوحة الأدمن</button>  
+      </div>  
+    </div>  
+  
+    <!-- شاشة الدخول الفوري -->  
+    <section id="homeScreen" class="card">  
+      <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:14px;">  
+        <div id="heroLogo"></div>  
+        <div>  
+          <h1 style="margin-bottom:4px; color:var(--gold);">أهلاً بك في تحدي البتابيت</h1>  
+          <p style="margin:0; color:var(--muted);">اكتب اسمك واختر شخصيتك وابدأ اللعب مباشرةً.</p>  
+        </div>  
+      </div>  
+  
+      <label style="font-weight:800; display:block; margin-bottom:6px;">اسم اللاعب</label>  
+      <input id="playerNameInput" class="input" type="text" maxlength="20" placeholder="اكتب اسمك هنا..." />  
+  
+      <label style="font-weight:800; display:block;">اختر شخصية البتابيت</label>  
+      <div id="avatarsGrid" class="avatars-grid"></div>  
+  
+      <button class="btn btn-gold" style="width:100%; padding:14px; font-size:1.1rem;" onclick="startInstantGame()">  
+        ابدأ اللعب الآن  
+      </button>  
+    </section>  
+  
+    <!-- شاشة اللعب -->  
+    <section id="gameScreen" class="card hidden">  
+      <div class="game-meta">  
+        <div style="display:flex; align-items:center; gap:10px;">  
+          <span id="activePlayerAvatar"></span>  
+          <strong id="activePlayerName"></strong>  
+        </div>  
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">  
+          <span class="pill" id="questionCounter">السؤال 1 / 1</span>  
+          <span class="pill pill-gold" id="timerBadge">الوقت: 15ث</span>  
+          <span class="pill" id="scoreBadge">النقاط: 0</span>  
+        </div>  
+      </div>  
+  
+      <div id="questionText" class="question-box"></div>  
+      <div id="optionsGrid" class="options-grid"></div>  
+      <div id="feedbackBox" class="feedback">اختر الإجابة الصحيحة بأسرع وقت!</div>  
+    </section>  
+  
+    <!-- شاشة النتيجة النهائية -->  
+    <section id="resultScreen" class="card hidden" style="text-align:center;">  
+      <div id="finalAvatar" style="display:flex; justify-content:center; margin-bottom:10px;"></div>  
+      <h2 style="color:var(--gold); margin-bottom:6px;">انتهى التحدي!</h2>  
+      <p id="finalSummary" style="font-size:1.15rem; font-weight:800; margin-bottom:20px;"></p>  
+      <button class="btn btn-gold" onclick="startInstantGame()">العب مرة أخرى</button>  
+    </section>  
+  
+    <!-- لوحة المتصدرين -->  
+    <section class="card">  
+      <h3 style="margin-bottom:12px; color:var(--gold);">قائمة المتصدرين</h3>  
+      <div id="leaderboardList"></div>  
+    </section>  
+  
+    <!-- دخول رمز الأدمن -->  
+    <section id="adminLoginScreen" class="card hidden">  
+      <h3>دخول لوحة التحكم</h3>  
+      <p style="color:var(--muted);">أدخل رمز الأدمن للوصول إلى إدارة الأسئلة واللاعبين.</p>  
+      <input id="adminCodeInput" class="input" type="password" placeholder="أدخل الرمز..." />  
+      <div style="display:flex; gap:10px;">  
+        <button class="btn btn-gold" onclick="verifyAdminCode()">دخول</button>  
+        <button class="btn btn-dark" onclick="showScreen('homeScreen')">إلغاء</button>  
+      </div>  
+    </section>  
+  
+    <!-- لوحة تحكم الأدمن -->  
+    <section id="adminPanelScreen" class="card hidden">  
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:16px;">  
+        <h2 style="margin:0; color:var(--gold);">لوحة تحكم الأدمن</h2>  
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">  
+          <button class="btn btn-dark" onclick="resetLeaderboard()">تصفير النقاط</button>  
+          <button class="btn btn-danger" onclick="clearPlayers()">حذف اللاعبين</button>  
+          <button class="btn btn-dark" onclick="showScreen('homeScreen')">خروج</button>  
+        </div>  
+      </div>  
+  
+      <h3 id="formTitle">إضافة سؤال جديد</h3>  
+      <input id="qTextInput" class="input" type="text" placeholder="اكتب نص السؤال..." />  
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">  
+        <input id="opt0Input" class="input" type="text" placeholder="الخيار 1" />  
+        <input id="opt1Input" class="input" type="text" placeholder="الخيار 2" />  
+        <input id="opt2Input" class="input" type="text" placeholder="الخيار 3" />  
+        <input id="opt3Input" class="input" type="text" placeholder="الخيار 4" />  
+      </div>  
+      <label style="font-weight:800; display:block; margin-bottom:6px;">الإجابة الصحيحة</label>  
+      <select id="correctIndexSelect" class="select">  
+        <option value="0">الخيار 1</option>  
+        <option value="1">الخيار 2</option>  
+        <option value="2">الخيار 3</option>  
+        <option value="3">الخيار 4</option>  
+      </select>  
+  
+      <div style="display:flex; gap:10px; margin-bottom:22px;">  
+        <button class="btn btn-gold" onclick="saveQuestion()">حفظ السؤال</button>  
+        <button id="cancelEditBtn" class="btn btn-dark hidden" onclick="cancelEditQuestion()">إلغاء التعديل</button>  
+      </div>  
+  
+      <h3>الأسئلة الحالية</h3>  
+      <div id="adminQuestionsList"></div>  
+  
+      <h3 style="margin-top:20px;">إدارة اللاعبين</h3>  
+      <div id="adminPlayersList"></div>  
+    </section>  
+  </div>  
+  
+  <script>  
+    const ADMIN_CODE = "Naya241";  
+    const STORAGE_KEYS = {  
+      questions: "btbt_challenge_questions_v1",  
+      players: "btbt_challenge_players_v1"  
+    };  
+  
+    const AVATARS = [  
+      { id: "classic", name: "كلاسيك", accent: "#f5b727", style: "classic" },  
+      { id: "boss", name: "البوس", accent: "#ef4444", style: "suit" },  
+      { id: "gent", name: "الأفندي", accent: "#a16207", style: "glasses" },  
+      { id: "explorer", name: "مستكشف", accent: "#ca8a04", style: "hat" },  
+      { id: "bold", name: "الجريء", accent: "#dc2626", style: "hair" },  
+      { id: "cam", name: "مصور", accent: "#78350f", style: "beanie" },  
+      { id: "caster", name: "معلق", accent: "#2563eb", style: "scarf" },  
+      { id: "bowtie", name: "كشخة", accent: "#1d4ed8", style: "bowtie" },  
+      { id: "sleepy", name: "نعسان", accent: "#64748b", style: "sleep" }  
+    ];  
+  
+    const DEFAULT_QUESTIONS = [  
+      {  
+        question: "ما هو اللون الأساسي المميز في شعار البتابيت؟",  
+        options: ["الأصفر الذهبي", "الأخضر الفاتح", "الوردي", "البرتقالي الفاتح"],  
+        correct: 0  
+      },  
+      {  
+        question: "أسرع لاعب يجاوب صح في التحدي يحصل على:",  
+        options: ["نقاط إضافية للسرعة", "خصم نقاط", "تخطي الدور", "نقطة واحدة فقط"],  
+        correct: 0  
+      },  
+      {  
+        question: "ما هو شعار التحدي؟",  
+        options: ["بتبت تحدي", "سباق السيارات", "تحدي الطبخ", "ألغاز الفضاء"],  
+        correct: 0  
+      }  
+    ];  
+  
+    function renderLogoSVG(size = 54) {  
+      return `  
+        <svg width="${size}" height="${size}" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">  
+          <circle cx="60" cy="60" r="54" fill="none" stroke="#f5b727" stroke-width="10" />  
+          <circle cx="60" cy="60" r="46" fill="#0b1220" />  
+          <path d="M30 62 C30 34, 90 34, 90 62 C90 82, 76 94, 60 94 C44 94, 30 82, 30 62 Z" fill="#ffffff" />  
+          <circle cx="46" cy="56" r="5.5" fill="#0b1220" />  
+          <circle cx="74" cy="56" r="5.5" fill="#0b1220" />  
+          <ellipse cx="60" cy="72" rx="14" ry="9" fill="#f5b727" stroke="#0b1220" stroke-width="4" />  
+          <line x1="51" y1="72" x2="69" y2="72" stroke="#0b1220" stroke-width="4" stroke-linecap="round" />  
+        </svg>  
+      `;  
+    }  
+  
+    function renderAvatarSVG(avatarId, size = 46) {  
+      const av = AVATARS.find(a => a.id === avatarId) || AVATARS[0];  
+      let extra = "";  
+      if (av.style === "suit") {  
+        extra = `<path d="M34 94 L46 80 L74 80 L86 94 Z" fill="#dc2626" />`;  
+      } else if (av.style === "glasses") {  
+        extra = `<rect x="38" y="50" width="16" height="12" rx="3" fill="none" stroke="#0b1220" stroke-width="3"/><rect x="66" y="50" width="16" height="12" rx="3" fill="none" stroke="#0b1220" stroke-width="3"/><line x1="54" y1="56" x2="66" y2="56" stroke="#0b1220" stroke-width="3"/>`;  
+      } else if (av.style === "hat") {  
+        extra = `<path d="M34 38 Q60 22 86 38 Z" fill="#ca8a04" stroke="#0b1220" stroke-width="3"/>`;  
+      } else if (av.style === "hair") {  
+        extra = `<circle cx="38" cy="36" r="10" fill="#dc2626"/><circle cx="60" cy="30" r="11" fill="#dc2626"/><circle cx="82" cy="36" r="10" fill="#dc2626"/>`;  
+      } else if (av.style === "beanie") {  
+        extra = `<path d="M36 42 Q60 20 84 42 Z" fill="#78350f"/>`;  
+      } else if (av.style === "scarf") {  
+        extra = `<rect x="38" y="82" width="44" height="9" rx="4" fill="#2563eb"/>`;  
+      } else if (av.style === "bowtie") {  
+        extra = `<polygon points="52,85 60,89 52,93" fill="#dc2626"/><polygon points="68,85 60,89 68,93" fill="#dc2626"/><circle cx="60" cy="89" r="3" fill="#f5b727"/>`;  
+      } else if (av.style === "sleep") {  
+        extra = `<path d="M38 40 Q60 22 82 40 Z" fill="#64748b"/>`;  
+      }  
+  
+      return `  
+        <svg width="${size}" height="${size}" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">  
+          <circle cx="60" cy="60" r="55" fill="#1e293b" stroke="${av.accent}" stroke-width="5" />  
+          <path d="M32 64 C32 36, 88 36, 88 64 C88 84, 75 95, 60 95 C45 95, 32 84, 32 64 Z" fill="#ffffff" />  
+          ${extra}  
+          <circle cx="47" cy="56" r="5" fill="#0b1220" />  
+          <circle cx="73" cy="56" r="5" fill="#0b1220" />  
+          <ellipse cx="60" cy="72" rx="13" ry="8" fill="#f5b727" stroke="#0b1220" stroke-width="3.5" />  
+        </svg>  
+      `;  
+    }  
+  
+    function loadQuestions() {  
+      const saved = localStorage.getItem(STORAGE_KEYS.questions);  
+      if (!saved) {  
+        localStorage.setItem(STORAGE_KEYS.questions, JSON.stringify(DEFAULT_QUESTIONS));  
+        return [...DEFAULT_QUESTIONS];  
+      }  
+      try {  
+        const parsed = JSON.parse(saved);  
+        return Array.isArray(parsed) && parsed.length ? parsed : [...DEFAULT_QUESTIONS];  
+      } catch {  
+        return [...DEFAULT_QUESTIONS];  
+      }  
+    }  
+  
+    function saveQuestionsList(list) {  
+      localStorage.setItem(STORAGE_KEYS.questions, JSON.stringify(list));  
+    }  
+  
+    function loadPlayers() {  
+      try {  
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.players) || "[]");  
+      } catch {  
+        return [];  
+      }  
+    }  
+  
+    function savePlayersList(list) {  
+      localStorage.setItem(STORAGE_KEYS.players, JSON.stringify(list));  
+    }  
+  
+    let selectedAvatar = AVATARS[0].id;  
+    let currentPlayer = null;  
+    let currentQIndex = 0;  
+    let score = 0;  
+    let timeLeft = 15;  
+    let timerId = null;  
+    let autoNextId = null;  
+    let editingIndex = null;  
+  
+    function initAvatars() {  
+      const grid = document.getElementById("avatarsGrid");  
+      grid.innerHTML = AVATARS.map(av => `  
+        <div class="avatar-option ${av.id === selectedAvatar ? "selected" : ""}" onclick="selectAvatar('${av.id}')">  
+          <div>${renderAvatarSVG(av.id, 52)}</div>  
+          <div class="avatar-name">${av.name}</div>  
+        </div>  
+      `).join("");  
+    }  
+  
+    function selectAvatar(id) {  
+      selectedAvatar = id;  
+      initAvatars();  
+    }  
+  
+    function showScreen(screenId) {  
+      ["homeScreen", "gameScreen", "resultScreen", "adminLoginScreen", "adminPanelScreen"].forEach(id => {  
+        document.getElementById(id).classList.toggle("hidden", id !== screenId);  
+      });  
+      renderLeaderboard();  
+      if (screenId === "adminPanelScreen") {  
+        renderAdminLists();  
+      }  
+    }  
+  
+    function startInstantGame() {  
+      clearInterval(timerId);  
+      clearTimeout(autoNextId);  
+  
+      const nameInput = document.getElementById("playerNameInput");  
+      const rawName = (currentPlayer && currentPlayer.name) ? currentPlayer.name : nameInput.value.trim();  
+      const playerName = rawName || "لاعب البتابيت";  
+      const avatarToUse = (currentPlayer && currentPlayer.avatar) ? currentPlayer.avatar : selectedAvatar;  
+  
+      currentPlayer = { name: playerName, avatar: avatarToUse };  
+      currentQIndex = 0;  
+      score = 0;  
+  
+      const players = loadPlayers();  
+      const existingIdx = players.findIndex(p => p.name === playerName);  
+      if (existingIdx >= 0) {  
+        players[existingIdx].avatar = avatarToUse;  
+        players[existingIdx].score = 0;  
+      } else {  
+        players.push({ name: playerName, avatar: avatarToUse, score: 0 });  
+      }  
+      savePlayersList(players);  
+  
+      document.getElementById("activePlayerName").textContent = playerName;  
+      document.getElementById("activePlayerAvatar").innerHTML = renderAvatarSVG(avatarToUse, 40);  
+      document.getElementById("scoreBadge").textContent = "النقاط: 0";  
+  
+      showScreen("gameScreen");  
+      loadQuestion();  
+    }  
+  
+    function loadQuestion() {  
+      clearInterval(timerId);  
+      clearTimeout(autoNextId);  
+  
+      const questions = loadQuestions();  
+      if (currentQIndex >= questions.length) {  
+        finishGame();  
+        return;  
+      }  
+  
+      const q = questions[currentQIndex];  
+      timeLeft = 15;  
+  
+      document.getElementById("questionCounter").textContent = `السؤال ${currentQIndex + 1} / ${questions.length}`;  
+      document.getElementById("timerBadge").textContent = `الوقت: ${timeLeft}ث`;  
+      document.getElementById("questionText").textContent = q.question;  
+      document.getElementById("feedbackBox").textContent = "اختر الإجابة الصحيحة بأسرع وقت!";  
+  
+      const optionsGrid = document.getElementById("optionsGrid");  
+      optionsGrid.innerHTML = q.options.map((opt, idx) => `  
+        <button class="option-btn" onclick="handleAnswer(${idx})">${opt}</button>  
+      `).join("");  
+  
+      timerId = setInterval(() => {  
+        timeLeft--;  
+        document.getElementById("timerBadge").textContent = `الوقت: ${Math.max(timeLeft, 0)}ث`;  
+        if (timeLeft <= 0) {  
+          clearInterval(timerId);  
+          handleAnswer(-1);  
+        }  
+      }, 1000);  
+    }  
+  
+    function handleAnswer(chosenIdx) {  
+      clearInterval(timerId);  
+      const questions = loadQuestions();  
+      const q = questions[currentQIndex];  
+      const buttons = document.querySelectorAll(".option-btn");  
+      buttons.forEach(btn => (btn.disabled = true));  
+  
+      const feedback = document.getElementById("feedbackBox");  
+      if (chosenIdx === q.correct) {  
+        const earned = 100 + Math.max(timeLeft, 0) * 10;  
+        score += earned;  
+        buttons[chosenIdx].classList.add("correct");  
+        feedback.textContent = `إجابة صحيحة! +${earned} نقطة`;  
+        updatePlayerScore(currentPlayer.name, score);  
+      } else {  
+        if (chosenIdx >= 0 && buttons[chosenIdx]) {  
+          buttons[chosenIdx].classList.add("wrong");  
+        }  
+        if (buttons[q.correct]) {  
+          buttons[q.correct].classList.add("correct");  
+        }  
+        feedback.textContent = chosenIdx === -1 ? "انتهى الوقت! جاري الانتقال..." : "إجابة غير صحيحة! جاري الانتقال...";  
+      }  
+  
+      document.getElementById("scoreBadge").textContent = `النقاط: ${score}`;  
+      renderLeaderboard();  
+  
+      autoNextId = setTimeout(() => {  
+        currentQIndex++;  
+        loadQuestion();  
+      }, 2000);  
+    }  
+  
+    function updatePlayerScore(name, newScore) {  
+      const players = loadPlayers();  
+      const idx = players.findIndex(p => p.name === name);  
+      if (idx >= 0) {  
+        players[idx].score = newScore;  
+        savePlayersList(players);  
+      }  
+    }  
+  
+    function finishGame() {  
+      document.getElementById("finalAvatar").innerHTML = renderAvatarSVG(currentPlayer.avatar, 74);  
+      document.getElementById("finalSummary").textContent = `مبروك ${currentPlayer.name}! مجموع نقاطك: ${score}`;  
+      showScreen("resultScreen");  
+    }  
+  
+    function renderLeaderboard() {  
+      const list = document.getElementById("leaderboardList");  
+      const players = loadPlayers().sort((a, b) => b.score - a.score);  
+      if (!players.length) {  
+        list.innerHTML = `<div style="color:var(--muted);">لا يوجد لاعبون بعد. ابدأ التحدي لتكون الأول!</div>`;  
+        return;  
+      }  
+      list.innerHTML = players.map((p, i) => `  
+        <div class="leaderboard-row">  
+          <div class="leaderboard-left">  
+            <span>#${i + 1}</span>  
+            ${renderAvatarSVG(p.avatar, 34)}  
+            <span>${escapeHtml(p.name)}</span>  
+          </div>  
+          <strong style="color:var(--gold);">${p.score} نقطة</strong>  
+        </div>  
+      `).join("");  
+    }  
+  
+    function openAdminModal() {  
+      document.getElementById("adminCodeInput").value = "";  
+      showScreen("adminLoginScreen");  
+    }  
+  
+    function verifyAdminCode() {  
+      const code = document.getElementById("adminCodeInput").value.trim();  
+      if (code === ADMIN_CODE) {  
+        showScreen("adminPanelScreen");  
+      } else {  
+        alert("رمز الأدمن غير صحيح.");  
+      }  
+    }  
+  
+    function saveQuestion() {  
+      const qText = document.getElementById("qTextInput").value.trim();  
+      const opts = [  
+        document.getElementById("opt0Input").value.trim(),  
+        document.getElementById("opt1Input").value.trim(),  
+        document.getElementById("opt2Input").value.trim(),  
+        document.getElementById("opt3Input").value.trim()  
+      ];  
+      const correct = parseInt(document.getElementById("correctIndexSelect").value, 10);  
+  
+      if (!qText || opts.some(o => !o)) {  
+        alert("يرجى تعبئة السؤال وجميع الخيارات الأربعة.");  
+        return;  
+      }  
+  
+      const questions = loadQuestions();  
+      const newObj = { question: qText, options: opts, correct };  
+  
+      if (editingIndex !== null) {  
+        questions[editingIndex] = newObj;  
+      } else {  
+        questions.push(newObj);  
+      }  
+  
+      saveQuestionsList(questions);  
+      cancelEditQuestion();  
+      renderAdminLists();  
+    }  
+  
+    function editQuestion(idx) {  
+      const questions = loadQuestions();  
+      const q = questions[idx];  
+      if (!q) return;  
+      editingIndex = idx;  
+      document.getElementById("formTitle").textContent = "تعديل السؤال";  
+      document.getElementById("qTextInput").value = q.question;  
+      document.getElementById("opt0Input").value = q.options[0] || "";  
+      document.getElementById("opt1Input").value = q.options[1] || "";  
+      document.getElementById("opt2Input").value = q.options[2] || "";  
+      document.getElementById("opt3Input").value = q.options[3] || "";  
+      document.getElementById("correctIndexSelect").value = String(q.correct);  
+      document.getElementById("cancelEditBtn").classList.remove("hidden");  
+    }  
+  
+    function cancelEditQuestion() {  
+      editingIndex = null;  
+      document.getElementById("formTitle").textContent = "إضافة سؤال جديد";  
+      document.getElementById("qTextInput").value = "";  
+      document.getElementById("opt0Input").value = "";  
+      document.getElementById("opt1Input").value = "";  
+      document.getElementById("opt2Input").value = "";  
+      document.getElementById("opt3Input").value = "";  
+      document.getElementById("correctIndexSelect").value = "0";  
+      document.getElementById("cancelEditBtn").classList.add("hidden");  
+    }  
+  
+    function deleteQuestion(idx) {  
+      const questions = loadQuestions();  
+      if (questions.length <= 1) {  
+        alert("يجب أن يبقى سؤال واحد على الأقل.");  
+        return;  
+      }  
+      questions.splice(idx, 1);  
+      saveQuestionsList(questions);  
+      renderAdminLists();  
+    }  
+  
+    function removePlayer(name) {  
+      const updated = loadPlayers().filter(p => p.name !== name);  
+      savePlayersList(updated);  
+      renderLeaderboard();  
+      renderAdminLists();  
+    }  
+  
+    function resetLeaderboard() {  
+      const reset = loadPlayers().map(p => ({ ...p, score: 0 }));  
+      savePlayersList(reset);  
+      renderLeaderboard();  
+      renderAdminLists();  
+    }  
+  
+    function clearPlayers() {  
+      savePlayersList([]);  
+      renderLeaderboard();  
+      renderAdminLists();  
+    }  
+  
+    function renderAdminLists() {  
+      const questions = loadQuestions();  
+      document.getElementById("adminQuestionsList").innerHTML = questions.map((q, idx) => `  
+        <div class="admin-q-item">  
+          <div>  
+            <strong>${idx + 1}. ${escapeHtml(q.question)}</strong>  
+            <div style="font-size:0.85rem; color:var(--muted);">الإجابة الصحيحة: ${escapeHtml(q.options[q.correct] || "")}</div>  
+          </div>  
+          <div style="display:flex; gap:6px;">  
+            <button class="btn btn-dark" onclick="editQuestion(${idx})">تعديل</button>  
+            <button class="btn btn-danger" onclick="deleteQuestion(${idx})">حذف</button>  
+          </div>  
+        </div>  
+      `).join("");  
+  
+      const players = loadPlayers();  
+      document.getElementById("adminPlayersList").innerHTML = players.length  
+        ? players.map(p => `  
+            <div class="admin-q-item">  
+              <div style="display:flex; align-items:center; gap:8px;">  
+                ${renderAvatarSVG(p.avatar, 32)}  
+                <strong>${escapeHtml(p.name)}</strong>  
+                <span style="color:var(--gold);">(${p.score} نقطة)</span>  
+              </div>  
+              <button class="btn btn-danger" onclick="removePlayer('${escapeJs(p.name)}')">إزالة</button>  
+            </div>  
+          `).join("")  
+        : `<div style="color:var(--muted);">لا يوجد لاعبون مسجلون.</div>`;  
+    }  
+  
+    function escapeHtml(str) {  
+      return String(str)  
+        .replace(/&/g, "&amp;")  
+        .replace(/</g, "&lt;")  
+        .replace(/>/g, "&gt;")  
+        .replace(/"/g, "&quot;");  
+    }  
+  
+    function escapeJs(str) {  
+      return String(str).replace(/\\/g, "\\\\").replace(/'/g, "\\'");  
+    }  
+  
+    document.getElementById("headerLogo").innerHTML = renderLogoSVG(46);  
+    document.getElementById("heroLogo").innerHTML = renderLogoSVG(74);  
+    initAvatars();  
+    renderLeaderboard();  
+  </script>  
+</body>  
+</html>  
